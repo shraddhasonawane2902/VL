@@ -1,0 +1,16 @@
+<div class="landing">
+
+  <div class="hearts">
+    <span *ngFor="let h of [1,2,3,4,5,6]">❤️</span>
+  </div>
+
+  <div class="content">
+    <h1 class="title">Happy Valentine's Day, Atharv 💖 </h1>
+    <h2 class="nickname">{{ currentNickname }}</h2>
+    <p class="typewriter">{{ displayedText }}</p>
+    <button class="enter-btn" routerLink="/memories" (click)="heartBurst($event)">
+      Enter Our Love World ✨
+    </button>
+  </div>
+
+</div>

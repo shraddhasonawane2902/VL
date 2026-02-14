@@ -1,0 +1,27 @@
+<div class="game">
+  <h2>Love Quiz for Bbu 💕</h2>
+
+  <div *ngIf="currentIndex < questions.length">
+    <h3>{{currentQuestion.question}}</h3>
+    <div class="options">
+      <button *ngFor="let option of currentQuestion.options"
+              (click)="selectOption(option, $event)">
+        {{option}}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="currentIndex >= questions.length">
+    <h3>{{message}}</h3>
+  </div>
+
+  <p>Score: {{score}}</p>
+
+  <!-- Always visible Final Surprise button -->
+  <button routerLink="/proposal" 
+          class="next-btn"
+          [disabled]="score < 3"
+          [title]="score < 3 ? 'Get more points to unlock!' : 'Click for the final surprise 💍'">
+    Final Surprise 💍
+  </button>
+</div>

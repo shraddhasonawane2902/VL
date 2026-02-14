@@ -1,0 +1,78 @@
+.landing {
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(-45deg, #ff4d88, #ff99cc, #ffd6e8, #fff0f5);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  color: black;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.content { max-width: 400px; width: 100%; animation: fadeIn 2s ease-in; }
+.title { font-size: 2.5rem; font-weight: bold; line-height: 1.2; }
+.nickname { font-size: 1.4rem; margin: 10px 0; min-height: 30px; }
+.typewriter { font-size: 1rem; margin-top: 10px; min-height: 40px; padding: 0 10px; }
+
+.enter-btn {
+  margin-top: 25px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #ff4d88;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.8);
+  transition: 0.3s;
+}
+.enter-btn:active { transform: scale(0.95); }
+.enter-btn:hover { box-shadow: 0 0 25px white; }
+
+.hearts span {
+  position: absolute;
+  font-size: 18px;
+  animation: float 7s linear infinite;
+  opacity: 0.8;
+}
+.hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.hearts span:nth-child(2) { left: 25%; animation-delay: 2s; }
+.hearts span:nth-child(3) { left: 40%; animation-delay: 4s; }
+.hearts span:nth-child(4) { left: 55%; animation-delay: 1s; }
+.hearts span:nth-child(5) { left: 70%; animation-delay: 3s; }
+.hearts span:nth-child(6) { left: 85%; animation-delay: 5s; }
+
+@keyframes float { 0% { bottom: -10%; transform: translateX(0); opacity: 0; } 50% { opacity: 1; } 100% { bottom: 110%; transform: translateX(20px); opacity: 0; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle, #fff 0%, #ff4d88 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(1);
+  animation: sparkleAnim 0.8s forwards;
+}
+@keyframes sparkleAnim { 0% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(2); } }
+
+@media (max-width: 400px) {
+  .title { font-size: 2rem; }
+  .nickname { font-size: 1.2rem; }
+  .typewriter { font-size: 0.9rem; }
+}

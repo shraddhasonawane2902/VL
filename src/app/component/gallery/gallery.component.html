@@ -1,0 +1,27 @@
+<div class="gallery">
+  <h2>12 Promises For My Bbu 💖</h2>
+
+  <div class="grid">
+    <div class="card" *ngFor="let item of promises; let i = index">
+      
+      <!-- Closed Envelope -->
+      <div 
+        class="envelope" 
+        *ngIf="!item.opened" 
+        (click)="openEnvelope(i)">
+        💌
+        <p>Open Me</p>
+      </div>
+
+      <!-- Opened Message -->
+      <div class="message" *ngIf="item.opened">
+        {{ item.text }}
+      </div>
+
+    </div>
+  </div>
+
+  <button routerLink="/game" class="next-btn">
+    Next: Love Game 💘
+  </button>
+</div>
